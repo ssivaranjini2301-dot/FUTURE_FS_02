@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Lead - Mini CRM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <div class="container" style="max-width: 650px;">
+
+        <h1>Edit Lead</h1>
+        <p>Update the client information below.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="flash">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Client Name</label>
+            <input type="text"
+                   name="name"
+                   value="{{ lead.name }}"
+                   required>
+
+            <label>Email Address</label>
+            <input type="email"
+                   name="email"
+                   value="{{ lead.email }}"
+                   required>
+
+            <label>Lead Source</label>
+            <select name="source">
+
+                <option value="Website"
+                    {% if lead.source == 'Website' %}selected{% endif %}>
+                    Website
+                </option>
+
+                <option value="Social Media"
+                    {% if lead.source == 'Social Media' %}selected{% endif %}>
+                    Social Media
+                </option>
+
+                <option value="Referral"
+                    {% if lead.source == 'Referral' %}selected{% endif %}>
+                    Referral
+                </option>
+
+                <option value="Other"
+                    {% if lead.source == 'Other' %}selected{% endif %}>
+                    Other
+                </option>
+
+            </select>
+
+            <button type="submit">Save Changes</button>
+
+            <a href="/" class="btn">Cancel</a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
+

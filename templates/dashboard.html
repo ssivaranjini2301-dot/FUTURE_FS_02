@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini CRM Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Client Lead Management System</h1>
+        <h2>Admin Dashboard</h2>
+
+        <p>Welcome, Admin!</p>
+
+        <a href="/logout" class="btn logout">Logout</a>
+
+        <div style="clear: both;"></div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="flash">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <hr>
+
+        <!-- Lead Summary -->
+        <h2>Lead Summary</h2>
+
+        <div class="card">
+            <h3>Total Leads</h3>
+            <p>{{ total_leads }}</p>
+        </div>
+
+        <div class="card">
+            <h3>New Leads</h3>
+            <p>{{ new_leads }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Contacted Leads</h3>
+            <p>{{ contacted_leads }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Converted Leads</h3>
+            <p>{{ converted_leads }}</p>
+        </div>
+
+        <hr>
+
+        <!-- Client Leads -->
+        <h2>Client Leads</h2>
+
+        <a href="/add-lead" class="btn">+ Add New Lead</a>
+
+        <!-- Search Leads -->
+        <form method="GET" action="/"
+              style="display: flex; gap: 10px; align-items: center;">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by client name or email..."
+                value="{{ search }}"
+                style="flex: 1;">
+
+            <button type="submit">Search</button>
+
+            <a href="/" class="btn">Clear</a>
+
+        </form>
+
+        <!-- Leads Table -->
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Source</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for lead in leads %}
+
+                <tr>
+
+                    <td>{{ lead.id }}</td>
+
+                    <td>{{ lead.name }}</td>
+
+                    <td>{{ lead.email }}</td>
+
+                    <td>{{ lead.source }}</td>
+
+                    <!-- Update Status -->
+                    <td>
+
+                        <form method="POST"
+                              action="/update-status/{{ lead.id }}">
+
+                            <select name="status">
+
+                                <option value="New"
+                                    {% if lead.status == 'New' %}selected{% endif %}>
+                                    New
+                                </option>
+
+                                <option value="Contacted"
+                                    {% if lead.status == 'Contacted' %}selected{% endif %}>
+                                    Contacted
+                                </option>
+
+                                <option value="Converted"
+                                    {% if lead.status == 'Converted' %}selected{% endif %}>
+                                    Converted
+                                </option>
+
+                            </select>
+
+                            <button type="submit">Update</button>
+
+                        </form>
+
+                    </td>
+
+                    <!-- Actions -->
+                    <td>
+
+                        <a href="/lead/{{ lead.id }}">View</a>
+                        |
+                        <a href="/edit-lead/{{ lead.id }}">Edit</a>
+
+                        <form method="POST"
+                              action="/delete-lead/{{ lead.id }}"
+                              onsubmit="return confirm('Are you sure you want to delete this lead?');">
+
+                            <button type="submit">Delete</button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6">
+                        No matching leads found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>
+

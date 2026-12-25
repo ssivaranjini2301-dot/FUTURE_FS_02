@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Lead - Mini CRM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <div class="container" style="max-width: 650px;">
+
+        <h1>Add New Lead</h1>
+        <p>Enter the client information below.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="flash">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Client Name</label>
+            <input type="text"
+                   name="name"
+                   placeholder="Enter client name"
+                   required>
+
+            <label>Email Address</label>
+            <input type="email"
+                   name="email"
+                   placeholder="Enter email address"
+                   required>
+
+            <label>Lead Source</label>
+            <select name="source">
+                <option value="Website">Website</option>
+                <option value="Social Media">Social Media</option>
+                <option value="Referral">Referral</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit">Save Lead</button>
+
+            <a href="/" class="btn">Back to Dashboard</a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
+

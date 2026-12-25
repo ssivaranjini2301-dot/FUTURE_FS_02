@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lead Details - Mini CRM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <div class="container" style="max-width: 750px;">
+
+        <h1>Lead Details</h1>
+
+        <h2>{{ lead.name }}</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="flash">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="card" style="width: 100%;">
+            <h3>Client Information</h3>
+
+            <p><strong>Email:</strong> {{ lead.email }}</p>
+            <p><strong>Source:</strong> {{ lead.source }}</p>
+            <p><strong>Status:</strong> {{ lead.status }}</p>
+            <p><strong>Created:</strong> {{ lead.created_at }}</p>
+        </div>
+
+        <hr>
+
+        <h2>Add Notes and Follow-up</h2>
+
+        <form method="POST">
+
+            <label>Notes</label>
+            <textarea name="note"
+                      rows="4"
+                      placeholder="Enter client discussion notes..."
+                      required></textarea>
+
+            <label>Follow-up Date</label>
+            <input type="date" name="follow_up_date">
+
+            <button type="submit">Save Note</button>
+
+        </form>
+
+        <hr>
+
+        <h2>Previous Notes</h2>
+
+        {% for note in notes %}
+
+            <div class="card" style="width: 100%; margin: 8px 0;">
+
+                <p>{{ note.note }}</p>
+
+                <p>
+                    <strong>Follow-up Date:</strong>
+                    {{ note.follow_up_date or 'Not scheduled' }}
+                </p>
+
+                <p>
+                    <small>Added: {{ note.created_at }}</small>
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <p>No notes available yet.</p>
+
+        {% endfor %}
+
+        <br>
+
+        <a href="/" class="btn">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>
+
